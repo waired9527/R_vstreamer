@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+    <title>vstreamer关键日志解析 · 导航分组专业版</title>
+    <!-- 引入外部 CSS -->
+    <link rel="stylesheet" href="./R_vstreamer.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>vstreamer关键日志解析 · 导航分组版（去重修复）</h1>
+            <p>全部视图只显示核心日志 | 导航栏可配置 | 同一行核心日志绝不重复</p>
+            <div class="file-info-bar" id="fileInfoBar">
+                <div class="file-name">
+                    <span class="stat-label">当前文件：</span>
+                    <span class="stat-value" id="currentFileName">未选择文件</span>
+                </div>
+                <div class="file-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">总日志数</span>
+                        <span class="stat-value" id="totalLogs">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">匹配数</span>
+                        <span class="stat-value" id="matchedLogs">0</span>
+                    </div>
+                    <div class="file-actions">
+                        <button class="replace-btn" id="replaceBtn">替换文件</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <!-- 拖拽区域 -->
+            <div class="drop-zone" id="dropZone">
+                <i>📁</i>
+                <h3>拖拽日志文件到此处</h3>
+                <p>支持.txt、.log格式文件，系统将自动解析vstreamer关键日志，计算时间差并以表格形式展示</p>
+                <button class="browse-btn" id="browseBtn">选择文件</button>
+                <input type="file" id="fileInput" accept=".txt,.log" style="display: none;">
+            </div>
+
+            <!-- 结果区域（初始隐藏） -->
+            <div class="results-container" id="resultsContainer">
+                <div class="results-header">
+                    <h2>解析结果</h2>
+                    <div class="results-actions">
+                        <button class="action-btn export-btn" id="exportBtn">
+                            <span>📥</span> 导出当前视图
+                        </button>
+                        <button class="action-btn clear-btn" id="clearBtn">
+                            <span>🗑️</span> 清除结果
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 导航栏容器（由 JS 动态生成） -->
+                <div class="filter-nav-container" id="filterNavContainer">
+                    <div class="filter-nav-scroll" id="filterNavScroll">
+                        <button class="filter-nav-item active" data-filter="全部">全部</button>
+                    </div>
+                </div>
+
+                <div class="results-content">
+                    <!-- 左侧分析表格面板 -->
+                    <div class="analysis-panel" id="analysisPanel">
+                        <div class="results-table-container" id="resultsTableContainer">
+                            <div class="no-results">请上传日志文件开始解析</div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧日志查看器面板（默认隐藏） -->
+                    <div class="log-viewer-panel" id="logViewerPanel">
+                        <div class="log-viewer-header">
+                            <h3><span>📜</span> 原始日志查看器</h3>
+                            <div class="log-viewer-actions">
+                                <button class="log-viewer-close" id="closeViewerBtn">关闭</button>
+                            </div>
+                        </div>
+                        <div class="log-viewer-content" id="logViewerContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载遮罩层 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div>正在解析日志文件...</div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+        </div>
+    </div>
+
+    <!-- 引入外部 JS，使用 ES6 模块确保作用域隔离 -->
+    <script src="./R_vstreamer.js"></script>
+</body>
+</html>
